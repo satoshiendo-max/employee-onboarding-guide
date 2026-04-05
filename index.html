@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>従業員採用時の手続きガイド | FinTax Group</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --navy: #1a2a4a;
+  --navy-light: #2a3f6a;
+  --navy-dark: #0f1a30;
+  --gold: #c8a45c;
+  --gold-light: #e0c882;
+  --gold-dark: #a88a3c;
+  --bg: #f5f5f0;
+  --white: #ffffff;
+  --gray-100: #f0f0eb;
+  --gray-200: #e0e0d8;
+  --gray-300: #c0c0b8;
+  --gray-500: #808078;
+  --gray-700: #505048;
+  --text: #2a2a28;
+  --text-light: #606058;
+  --success: #2e7d32;
+  --success-bg: #e8f5e9;
+  --info: #1565c0;
+  --info-bg: #e3f2fd;
+  --warn: #e65100;
+  --warn-bg: #fff3e0;
+}
+
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.8;
+  font-size: 15px;
+}
+
+/* Header */
+.header {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
+  color: var(--white);
+  padding: 2.5rem 1.5rem 2rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.header::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-dark));
+}
+.header-logo {
+  height: 40px;
+  margin-bottom: 1rem;
+  filter: brightness(0) invert(1);
+}
+.header h1 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.5rem;
+}
+.header p {
+  font-size: 0.95rem;
+  opacity: 0.85;
+  font-weight: 300;
+}
+
+/* Scenario selector */
+.scenario-bar {
+  max-width: 900px;
+  margin: 1.5rem auto 0;
+  padding: 0 1.5rem;
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.scenario-bar label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text);
+  margin-right: 0.25rem;
+}
+.scenario-btn {
+  padding: 0.45rem 1rem;
+  border: 2px solid var(--gray-300);
+  border-radius: 20px;
+  background: var(--white);
+  color: var(--text);
+  font-size: 0.85rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.scenario-btn:hover { border-color: var(--navy); color: var(--navy); }
+.scenario-btn.active {
+  border-color: var(--gold);
+  background: var(--gold);
+  color: var(--white);
+}
+
+/* Controls */
+.controls {
+  max-width: 900px;
+  margin: 0.75rem auto 0;
+  padding: 0 1.5rem;
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--gray-300);
+  border-radius: 6px;
+  background: var(--white);
+  color: var(--text);
+  font-size: 0.85rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn:hover { border-color: var(--navy); color: var(--navy); }
+.btn-danger { border-color: #e57373; color: #c62828; }
+.btn-danger:hover { background: #ffebee; }
+
+/* Main */
+.main { max-width: 900px; margin: 0 auto; padding: 1.5rem; }
+
+/* Overall progress */
+.overall-progress {
+  background: var(--white);
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.5rem;
+  border: 1px solid var(--gray-200);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+.overall-progress-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+.overall-progress-label span:first-child {
+  font-weight: 700;
+  color: var(--navy);
+}
+.overall-progress-label span:last-child {
+  font-size: 0.9rem;
+  color: var(--gray-500);
+}
+
+/* Timeline */
+.timeline { position: relative; }
+
+.step {
+  position: relative;
+  padding-left: 60px;
+  margin-bottom: 1.5rem;
+}
+.step:last-child { margin-bottom: 0; }
+.step.hidden { display: none; }
+
+.step::before {
+  content: '';
+  position: absolute;
+  left: 22px;
+  top: 44px;
+  bottom: -24px;
+  width: 2px;
+  background: var(--gray-300);
+}
+.step:last-child::before { display: none; }
+.step.completed::before { background: var(--success); }
+
+.step-number {
+  position: absolute;
+  left: 0; top: 0;
+  width: 46px; height: 46px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.95rem;
+  z-index: 1;
+  transition: all 0.3s;
+  border: 3px solid var(--gray-300);
+  background: var(--white);
+  color: var(--gray-500);
+}
+.step.active .step-number {
+  border-color: var(--gold);
+  background: var(--gold);
+  color: var(--white);
+  box-shadow: 0 2px 8px rgba(200,164,92,0.4);
+}
+.step.completed .step-number {
+  border-color: var(--success);
+  background: var(--success);
+  color: var(--white);
+}
+
+.step-card {
+  background: var(--white);
+  border-radius: 10px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  border: 1px solid var(--gray-200);
+  overflow: hidden;
+  transition: box-shadow 0.2s;
+}
+.step.active .step-card {
+  border-color: var(--gold);
+  box-shadow: 0 2px 12px rgba(200,164,92,0.15);
+}
+
+.step-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.25rem;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.2s;
+}
+.step-header:hover { background: var(--gray-100); }
+.step-title-area { flex: 1; }
+.step-title { font-weight: 700; font-size: 1.05rem; color: var(--navy); }
+.step-subtitle { font-size: 0.82rem; color: var(--gray-500); margin-top: 0.15rem; }
+.step-toggle {
+  width: 28px; height: 28px;
+  display: flex; align-items: center; justify-content: center;
+  transition: transform 0.3s;
+  color: var(--gray-500);
+  flex-shrink: 0;
+}
+.step.open .step-toggle { transform: rotate(180deg); }
+
+.step-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+}
+.step.open .step-body { max-height: 5000px; }
+.step-content { padding: 0 1.25rem 1.25rem; }
+
+/* Tags */
+.tag {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  margin-left: 0.5rem;
+  vertical-align: middle;
+}
+.tag-required { background: #ffebee; color: #c62828; }
+.tag-optional { background: #e3f2fd; color: #1565c0; }
+.tag-deadline { background: #fff3e0; color: #e65100; }
+
+/* Content styling */
+.step-content h4 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin: 1rem 0 0.4rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid var(--gray-200);
+}
+.step-content h4:first-child { margin-top: 0; }
+.step-content ul { padding-left: 1.2rem; margin: 0.3rem 0; }
+.step-content li { margin: 0.2rem 0; }
+.step-content ul ul { margin: 0.1rem 0; }
+.step-content .note {
+  background: #fff8e1;
+  border-left: 3px solid var(--gold);
+  padding: 0.6rem 0.8rem;
+  margin: 0.6rem 0;
+  border-radius: 0 6px 6px 0;
+  font-size: 0.9rem;
+  color: var(--gray-700);
+}
+.step-content .note-info {
+  background: var(--info-bg);
+  border-left: 3px solid var(--info);
+  padding: 0.6rem 0.8rem;
+  margin: 0.6rem 0;
+  border-radius: 0 6px 6px 0;
+  font-size: 0.9rem;
+  color: var(--gray-700);
+}
+.step-content .note-warn {
+  background: var(--warn-bg);
+  border-left: 3px solid var(--warn);
+  padding: 0.6rem 0.8rem;
+  margin: 0.6rem 0;
+  border-radius: 0 6px 6px 0;
+  font-size: 0.9rem;
+  color: var(--gray-700);
+}
+
+/* Deadline table */
+.deadline-table { width: 100%; border-collapse: collapse; margin: 0.5rem 0; }
+.deadline-table th, .deadline-table td {
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid var(--gray-200);
+  font-size: 0.9rem;
+}
+.deadline-table th {
+  background: var(--gray-100);
+  font-weight: 700;
+  color: var(--navy);
+}
+.deadline-table tr:last-child td { border-bottom: none; }
+
+/* Checklist */
+.checklist { list-style: none; padding-left: 0 !important; }
+.checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.35rem 0;
+}
+.checklist input[type="checkbox"] {
+  margin-top: 0.35rem;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--success);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.checklist label { cursor: pointer; flex: 1; }
+.checklist input:checked + label { color: var(--gray-500); text-decoration: line-through; }
+
+/* Progress bar */
+.progress-bar-container {
+  margin: 0.75rem 0 0.5rem;
+  background: var(--gray-200);
+  border-radius: 8px;
+  height: 8px;
+  overflow: hidden;
+}
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--success), #4caf50);
+  border-radius: 8px;
+  transition: width 0.4s ease;
+  width: 0%;
+}
+.progress-text {
+  font-size: 0.82rem;
+  color: var(--gray-500);
+  margin-bottom: 0.25rem;
+}
+
+/* Step complete toggle */
+.step-complete-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed var(--gray-200);
+}
+.step-complete-toggle input { width: 18px; height: 18px; accent-color: var(--success); cursor: pointer; }
+.step-complete-toggle label { font-size: 0.9rem; font-weight: 500; color: var(--success); cursor: pointer; }
+
+/* Section card */
+.section-card {
+  background: var(--white);
+  border-radius: 10px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  border: 1px solid var(--gray-200);
+  margin-top: 2rem;
+  overflow: hidden;
+}
+.section-card-header {
+  background: var(--navy);
+  color: var(--white);
+  padding: 1rem 1.25rem;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+.section-card-body { padding: 1.25rem; }
+
+/* FAQ */
+.faq-item { border-bottom: 1px solid var(--gray-200); }
+.faq-item:last-child { border-bottom: none; }
+.faq-question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem 0;
+  cursor: pointer;
+  font-weight: 500;
+  color: var(--navy);
+  user-select: none;
+}
+.faq-question:hover { color: var(--gold-dark); }
+.faq-question .faq-q-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--white);
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-right: 0.75rem;
+  flex-shrink: 0;
+}
+.faq-toggle {
+  width: 24px; height: 24px;
+  transition: transform 0.3s;
+  color: var(--gray-500);
+  flex-shrink: 0;
+}
+.faq-item.open .faq-toggle { transform: rotate(180deg); }
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+.faq-item.open .faq-answer { max-height: 500px; }
+.faq-answer-inner {
+  padding: 0 0 1rem 2.75rem;
+  color: var(--text-light);
+  line-height: 1.9;
+}
+
+/* Template links */
+.template-links {
+  margin: 0.6rem 0;
+  padding: 0.6rem 0.8rem;
+  background: var(--gray-100);
+  border-radius: 6px;
+  border: 1px solid var(--gray-200);
+}
+.template-links-title {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 0.3rem;
+}
+.template-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--info);
+  text-decoration: none;
+  font-size: 0.85rem;
+  margin-right: 1rem;
+  margin-bottom: 0.2rem;
+  line-height: 1.8;
+}
+.template-links a:hover { text-decoration: underline; }
+.template-links a::before {
+  content: '📄';
+  font-size: 0.8rem;
+}
+
+/* Footer */
+.footer {
+  background: var(--navy-dark);
+  color: rgba(255,255,255,0.7);
+  text-align: center;
+  padding: 2rem 1.5rem;
+  margin-top: 3rem;
+  font-size: 0.88rem;
+}
+.footer a { color: var(--gold-light); text-decoration: none; }
+.footer a:hover { text-decoration: underline; }
+.footer-cta {
+  color: var(--white);
+  font-size: 1rem;
+  font-weight: 500;
+  margin-bottom: 0.75rem;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .header h1 { font-size: 1.4rem; }
+  .step { padding-left: 48px; }
+  .step-number { width: 36px; height: 36px; font-size: 0.85rem; }
+  .step::before { left: 17px; top: 36px; }
+  .step-content { padding: 0 0.75rem 0.75rem; }
+  .step-header { padding: 0.75rem; }
+  .controls { justify-content: center; }
+  .scenario-bar { justify-content: center; }
+  .deadline-table th, .deadline-table td { padding: 0.4rem 0.5rem; font-size: 0.85rem; }
+}
+
+/* Print styles */
+@media print {
+  body { background: white; font-size: 12px; }
+  .header { background: var(--navy) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 1rem; }
+  .header::after { display: none; }
+  .controls, .scenario-bar { display: none; }
+  .main { padding: 0; }
+  .step-body { max-height: none !important; overflow: visible !important; }
+  .step-toggle, .faq-toggle { display: none; }
+  .step-card { box-shadow: none; border: 1px solid #ddd; break-inside: avoid; }
+  .step { margin-bottom: 1rem; }
+  .step.hidden { display: block !important; }
+  .section-card { box-shadow: none; break-inside: avoid; }
+  .faq-answer { max-height: none !important; overflow: visible !important; }
+  .footer { background: none !important; color: var(--text); border-top: 1px solid #ddd; padding: 1rem 0; margin-top: 1rem; }
+  .footer a { color: var(--navy); }
+  .step-complete-toggle { display: none; }
+  .btn { display: none; }
+  .progress-bar-container { display: none; }
+  .progress-text { display: none; }
+  .overall-progress { display: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <img src="https://fintax.jp/wp-content/uploads/2022/07/fintax_logo.svg" alt="FinTax Group" class="header-logo">
+  <h1>従業員採用時の手続きガイド</h1>
+  <p>採用が決まったら必要な労務・税務手続きをステップごとにご案内します</p>
+</header>
+
+<div class="scenario-bar">
+  <label>採用パターン：</label>
+  <button class="scenario-btn active" onclick="setScenario('full')" data-scenario="full">正社員（フルタイム）</button>
+  <button class="scenario-btn" onclick="setScenario('part')" data-scenario="part">パート・アルバイト</button>
+</div>
+
+<div class="controls">
+  <button class="btn" onclick="expandAll()">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 13l5 5 5-5M7 6l5 5 5-5"/></svg>
+    全て展開
+  </button>
+  <button class="btn" onclick="collapseAll()">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 11l-5-5-5 5M17 18l-5-5-5 5"/></svg>
+    全て閉じる
+  </button>
+  <button class="btn btn-danger" onclick="resetProgress()">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+    進捗リセット
+  </button>
+</div>
+
+<main class="main">
+
+  <!-- Overall Progress -->
+  <div class="overall-progress">
+    <div class="overall-progress-label">
+      <span>全体の進捗</span>
+      <span id="overall-progress-text">0 / 7 ステップ完了</span>
+    </div>
+    <div class="progress-bar-container">
+      <div class="progress-bar-fill" id="overall-progress-bar"></div>
+    </div>
+  </div>
+
+  <div class="timeline">
+
+    <!-- Step 1: 採用内定・労働条件の決定 -->
+    <div class="step" data-step="1">
+      <div class="step-number">1</div>
+      <div class="step-card">
+        <div class="step-header" onclick="toggleStep(1)">
+          <div class="step-title-area">
+            <div class="step-title">採用内定・労働条件の決定</div>
+            <div class="step-subtitle">入社日前まで</div>
+          </div>
+          <span class="step-toggle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></span>
+        </div>
+        <div class="step-body">
+          <div class="step-content">
+            <h4>決めておくべき事項</h4>
+            <ul>
+              <li>雇用形態（正社員・契約社員・パート等）</li>
+              <li>就業場所・業務内容</li>
+              <li>勤務時間（始業・終業・休憩）、休日・休暇</li>
+              <li>賃金（基本給、手当、締日・支払日）</li>
+              <li>試用期間の有無</li>
+            </ul>
+            <h4>入社前の案内</h4>
+            <ul>
+              <li>入社日・入社時に必要な書類を事前に案内</li>
+            </ul>
+            <div class="step-complete-toggle">
+              <input type="checkbox" id="step-complete-1" onchange="toggleStepComplete(1)">
+              <label for="step-complete-1">このステップを完了にする</label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 2: 労働条件通知書・雇用契約書 -->
+    <div class="step" data-step="2">
+      <div class="step-number">2</div>
+      <div class="step-card">
+        <div class="step-header" onclick="toggleStep(2)">
+          <div class="step-title-area">
+            <div class="step-title">労働条件通知書・雇用契約書の作成 <span class="tag tag-required">必須</span></div>
+            <div class="step-subtitle">入社日まで</div>
+          </div>
+          <span class="step-toggle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></span>
+        </div>
+        <div class="step-body">
+          <div class="step-content">
+            <h4>労働条件通知書（法律上の交付義務あり）</h4>
+            <ul>
+              <li>契約期間、就業場所・業務内容、勤務時間・休日</li>
+              <li>賃金（金額・計算方法・締日・支払日）</li>
+              <li>退職に関する事項（解雇事由を含む）</li>
+            </ul>
+            <div class="note">厚生労働省のテンプレートに沿って作成すれば記載漏れを防げます。</div>
+            <div class="template-links">
+              <div class="template-links-title">テンプレートダウンロード</div>
+              <a href="https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/roudoukijun/keiyaku/kaisei/dl/youshiki_01a.pdf" target="_blank">労働条件通知書（一般労働者用）</a>
+              <a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/roudoukijunkankei.html" target="_blank">厚生労働省 様式一覧</a>
+              <a href="https://www.mhlw.go.jp/stf/newpage_32105.html" target="_blank">2024年4月～ 明示ルール変更案内</a>
+            </div>
+            <h4>雇用契約書（推奨）</h4>
+            <ul>
+              <li>法律上必須ではないが、双方署名のある契約書がトラブル防止に有効</li>
+              <li>労働条件通知書と兼ねる「労働条件通知書兼雇用契約書」の形式が一般的</li>
+            </ul>
+            <div class="step-complete-toggle">
+              <input type="checkbox" id="step-complete-2" onchange="toggleStepComplete(2)">
+              <label for="step-complete-2">このステップを完了にする</label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 3: 入社時の必要書類の回収 -->
+    <div class="step" data-step="3">
+      <div class="step-number">3</div>
+      <div class="step-card">
+        <div class="step-header" onclick="toggleStep(3)">
+          <div class="step-title-area">
+            <div class="step-title">入社時の必要書類の回収</div>
+            <div class="step-subtitle">入社日当日</div>
+          </div>
+          <span class="step-toggle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></span>
+        </div>
+        <div class="step-body">
+          <div class="step-content">
+            <div class="progress-text" id="progress-text-3">0 / 6 完了</div>
+            <div class="progress-bar-container"><div class="progress-bar-fill" id="progress-bar-3"></div></div>
+            <ul class="checklist" data-group="step3">
+              <li><input type="checkbox" id="s3-1" onchange="saveChecklist()"><label for="s3-1">マイナンバー（個人番号）※本人確認書類とセットで回収</label></li>
+              <li><input type="checkbox" id="s3-2" onchange="saveChecklist()"><label for="s3-2">扶養控除等（異動）申告書 <a href="https://www.nta.go.jp/taxes/tetsuzuki/shinsei/annai/gensen/annai/1648_01.htm" target="_blank" style="font-size:0.82rem">[様式DL]</a></label></li>
+              <li><input type="checkbox" id="s3-3" onchange="saveChecklist()"><label for="s3-3">年金手帳 or マイナンバーカード（基礎年金番号確認用）</label></li>
+              <li><input type="checkbox" id="s3-4" onchange="saveChecklist()"><label for="s3-4">雇用保険被保険者証（前職がある場合）</label></li>
+              <li><input type="checkbox" id="s3-5" onchange="saveChecklist()"><label for="s3-5">源泉徴収票（前職がある場合・年末調整用）</label></li>
+              <li><input type="checkbox" id="s3-6" onchange="saveChecklist()"><label for="s3-6">給与振込先届出書</label></li>
+            </ul>
+            <div class="step-complete-toggle">
+              <input type="checkbox" id="step-complete-3" onchange="toggleStepComplete(3)">
+              <label for="step-complete-3">このステップを完了にする</label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 4: 社会保険の手続き -->
+    <div class="step" data-step="4">
+      <div class="step-number">4</div>
+      <div class="step-card">
+        <div class="step-header" onclick="toggleStep(4)">
+          <div class="step-title-area">
+            <div class="step-title">社会保険の手続き（健康保険・厚生年金） <span class="tag tag-deadline">入社後5日以内</span></div>
+            <div class="step-subtitle">年金事務所または健康保険組合</div>
+          </div>
+          <span class="step-toggle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></span>
+        </div>
+        <div class="step-body">
+          <div class="step-content">
+            <h4>加入要件</h4>
+            <ul>
+              <li><strong>正社員：</strong>原則全員加入</li>
+              <li><strong>パート・アルバイト：</strong>週の所定労働時間・月の所定労働日数がフルタイムの3/4以上の場合に加入</li>
+            </ul>
+            <div class="note-warn" data-part-note>パート・アルバイトで上記要件を満たさない場合、社会保険の加入手続きは不要です。</div>
+            <h4>届出書類</h4>
+            <div class="progress-text" id="progress-text-4">0 / 3 完了</div>
+            <div class="progress-bar-container"><div class="progress-bar-fill" id="progress-bar-4"></div></div>
+            <ul class="checklist" data-group="step4">
+              <li><input type="checkbox" id="s4-1" onchange="saveChecklist()"><label for="s4-1">健康保険・厚生年金保険 被保険者資格取得届 <a href="https://www.nenkin.go.jp/shinsei/kounen/tekiyo/hihokensha/20140718.html" target="_blank" style="font-size:0.82rem">[様式DL]</a></label></li>
+              <li><input type="checkbox" id="s4-2" onchange="saveChecklist()"><label for="s4-2">被扶養者（異動）届 ※扶養家族がいる場合 <a href="https://www.nenkin.go.jp/shinsei/kounen/tekiyo/hihokensha/20141224.html" target="_blank" style="font-size:0.82rem">[様式DL]</a></label></li>
+              <li><input type="checkbox" id="s4-3" onchange="saveChecklist()"><label for="s4-3">健康保険証の受取・従業員への配付</label></li>
+            </ul>
+            <div class="template-links">
+              <div class="template-links-title">テンプレートダウンロード</div>
+              <a href="https://www.nenkin.go.jp/shinsei/kounen/tekiyo/shuyotodoke.html" target="_blank">日本年金機構 主要届書様式一覧</a>
+            </div>
+            <h4>届出期限</h4>
+            <ul>
+              <li>資格取得日（入社日）から<strong>5日以内</strong></li>
+            </ul>
+            <div class="step-complete-toggle">
+              <input type="checkbox" id="step-complete-4" onchange="toggleStepComplete(4)">
+              <label for="step-complete-4">このステップを完了にする</label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 5: 雇用保険の手続き -->
+    <div class="step" data-step="5">
+      <div class="step-number">5</div>
+      <div class="step-card">
+        <div class="step-header" onclick="toggleStep(5)">
+          <div class="step-title-area">
+            <div class="step-title">雇用保険の手続き <span class="tag tag-deadline">翌月10日まで</span></div>
+            <div class="step-subtitle">ハローワーク（公共職業安定所）</div>
+          </div>
+          <span class="step-toggle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></span>
+        </div>
+        <div class="step-body">
+          <div class="step-content">
+            <h4>加入要件</h4>
+            <ul>
+              <li>週の所定労働時間が<strong>20時間以上</strong></li>
+              <li><strong>31日以上</strong>の雇用見込みがある</li>
+              <li>昼間学生でない（例外あり）</li>
+            </ul>
+            <div class="note-warn" data-part-note>パート・アルバイトでも上記を満たせば加入対象です。</div>
+            <h4>届出書類</h4>
+            <div class="progress-text" id="progress-text-5">0 / 2 完了</div>
+            <div class="progress-bar-container"><div class="progress-bar-fill" id="progress-bar-5"></div></div>
+            <ul class="checklist" data-group="step5">
+              <li><input type="checkbox" id="s5-1" onchange="saveChecklist()"><label for="s5-1">雇用保険被保険者資格取得届 <a href="https://hoken.hellowork.mhlw.go.jp/assist/001000.do?screenId=001000&action=initDisp" target="_blank" style="font-size:0.82rem">[帳票作成]</a></label></li>
+              <li><input type="checkbox" id="s5-2" onchange="saveChecklist()"><label for="s5-2">雇用保険被保険者証の受取・従業員への通知</label></li>
+            </ul>
+            <div class="template-links">
+              <div class="template-links-title">テンプレート・申請</div>
+              <a href="https://hoken.hellowork.mhlw.go.jp/assist/001000.do?screenId=001000&action=initDisp" target="_blank">ハローワーク 帳票一覧</a>
+              <a href="https://shinsei.e-gov.go.jp/" target="_blank">e-Gov 電子申請</a>
+            </div>
+            <h4>届出期限</h4>
+            <ul>
+              <li>資格取得日の属する月の<strong>翌月10日まで</strong></li>
+            </ul>
+            <h4>初めて従業員を雇う場合</h4>
+            <ul>
+              <li>労働保険の保険関係成立届（労基署へ、保険関係成立日から10日以内）</li>
+              <li>労働保険の概算保険料申告書（労基署へ、保険関係成立日から50日以内）</li>
+              <li>雇用保険適用事業所設置届（ハローワークへ、設置日から10日以内）</li>
+            </ul>
+            <div class="template-links">
+              <div class="template-links-title">初回届出の様式</div>
+              <a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/roudouhoken.html" target="_blank">厚生労働省 労働保険様式一覧</a>
+              <a href="https://hoken.hellowork.mhlw.go.jp/assist/001000.do?screenId=001000&action=initDisp" target="_blank">ハローワーク 帳票作成</a>
+            </div>
+            <div class="step-complete-toggle">
+              <input type="checkbox" id="step-complete-5" onchange="toggleStepComplete(5)">
+              <label for="step-complete-5">このステップを完了にする</label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 6: 所得税・住民税の手続き -->
+    <div class="step" data-step="6">
+      <div class="step-number">6</div>
+      <div class="step-card">
+        <div class="step-header" onclick="toggleStep(6)">
+          <div class="step-title-area">
+            <div class="step-title">所得税・住民税の手続き</div>
+            <div class="step-subtitle">給与支払開始時</div>
+          </div>
+          <span class="step-toggle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></span>
+        </div>
+        <div class="step-body">
+          <div class="step-content">
+            <h4>所得税（源泉徴収）</h4>
+            <ul>
+              <li>扶養控除等（異動）申告書に基づき、甲欄・乙欄を判定</li>
+              <li>毎月の給与から源泉徴収税額表に基づいて天引き</li>
+              <li>翌月10日までに納付（納期の特例適用の場合は年2回）</li>
+            </ul>
+            <div class="note">扶養控除等申告書は原則「主たる給与」の1社のみに提出します。提出がない場合は乙欄（税額が高い）で徴収します。</div>
+            <h4>住民税（特別徴収）</h4>
+            <ul>
+              <li><strong>中途入社の場合：</strong>「特別徴収への切替届出書」を従業員の住所地の市区町村に提出</li>
+              <li><strong>新卒入社の場合：</strong>翌年6月から特別徴収開始（入社年は住民税なし）</li>
+              <li>前職で一括徴収済みの場合は残額なし</li>
+            </ul>
+            <div class="progress-text" id="progress-text-6">0 / 3 完了</div>
+            <div class="progress-bar-container"><div class="progress-bar-fill" id="progress-bar-6"></div></div>
+            <ul class="checklist" data-group="step6">
+              <li><input type="checkbox" id="s6-1" onchange="saveChecklist()"><label for="s6-1">扶養控除等（異動）申告書の回収・確認 <a href="https://www.nta.go.jp/taxes/tetsuzuki/shinsei/annai/gensen/annai/1648_01.htm" target="_blank" style="font-size:0.82rem">[様式DL]</a></label></li>
+              <li><input type="checkbox" id="s6-2" onchange="saveChecklist()"><label for="s6-2">源泉徴収の甲欄/乙欄の判定</label></li>
+              <li><input type="checkbox" id="s6-3" onchange="saveChecklist()"><label for="s6-3">住民税の特別徴収切替届出書の提出（中途入社の場合）<a href="https://www.eltax.lta.go.jp/documents/05056" target="_blank" style="font-size:0.82rem">[eLTAX案内]</a></label></li>
+            </ul>
+            <div class="template-links">
+              <div class="template-links-title">テンプレートダウンロード</div>
+              <a href="https://www.nta.go.jp/taxes/tetsuzuki/shinsei/annai/gensen/annai/1648_01.htm" target="_blank">国税庁 扶養控除等申告書</a>
+              <a href="https://www.nta.go.jp/users/gensen/nencho/shinkokusyo/index.htm" target="_blank">国税庁 各種申告書一覧</a>
+              <a href="https://www.tax.metro.tokyo.lg.jp/kazei/life/kojin_ju/tokubetsu/about" target="_blank">東京都 特別徴収案内</a>
+            </div>
+            <div class="step-complete-toggle">
+              <input type="checkbox" id="step-complete-6" onchange="toggleStepComplete(6)">
+              <label for="step-complete-6">このステップを完了にする</label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 7: 社内手続き・その他 -->
+    <div class="step" data-step="7">
+      <div class="step-number">7</div>
+      <div class="step-card">
+        <div class="step-header" onclick="toggleStep(7)">
+          <div class="step-title-area">
+            <div class="step-title">給与計算・社内整備</div>
+            <div class="step-subtitle">入社後速やかに</div>
+          </div>
+          <span class="step-toggle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></span>
+        </div>
+        <div class="step-body">
+          <div class="step-content">
+            <div class="progress-text" id="progress-text-7">0 / 3 完了</div>
+            <div class="progress-bar-container"><div class="progress-bar-fill" id="progress-bar-7"></div></div>
+            <ul class="checklist" data-group="step7">
+              <li><input type="checkbox" id="s7-1" onchange="saveChecklist()"><label for="s7-1">freee人事労務等の給与計算ソフトへ従業員情報を登録</label></li>
+              <li><input type="checkbox" id="s7-2" onchange="saveChecklist()"><label for="s7-2">給与振込口座の登録</label></li>
+              <li><input type="checkbox" id="s7-3" onchange="saveChecklist()"><label for="s7-3">法定三帳簿の整備（労働者名簿・賃金台帳・出勤簿）</label></li>
+            </ul>
+            <div class="note">労災保険は全従業員が自動的に対象です（全額会社負担、個別届出不要）。</div>
+            <div class="step-complete-toggle">
+              <input type="checkbox" id="step-complete-7" onchange="toggleStepComplete(7)">
+              <label for="step-complete-7">このステップを完了にする</label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /timeline -->
+
+  <!-- Deadline Summary -->
+  <div class="section-card">
+    <div class="section-card-header">届出期限まとめ</div>
+    <div class="section-card-body">
+      <table class="deadline-table">
+        <tr>
+          <th>届出先</th>
+          <th>届出書類</th>
+          <th>期限</th>
+        </tr>
+        <tr>
+          <td>年金事務所</td>
+          <td>健保・厚年 資格取得届</td>
+          <td><strong>入社後5日以内</strong></td>
+        </tr>
+        <tr>
+          <td>ハローワーク</td>
+          <td>雇用保険 資格取得届</td>
+          <td><strong>翌月10日まで</strong></td>
+        </tr>
+        <tr>
+          <td>労基署</td>
+          <td>保険関係成立届 ※初回のみ</td>
+          <td>成立日から10日以内</td>
+        </tr>
+        <tr>
+          <td>労基署</td>
+          <td>概算保険料申告書 ※初回のみ</td>
+          <td>成立日から50日以内</td>
+        </tr>
+        <tr>
+          <td>ハローワーク</td>
+          <td>適用事業所設置届 ※初回のみ</td>
+          <td>設置日から10日以内</td>
+        </tr>
+        <tr>
+          <td>市区町村</td>
+          <td>住民税 特別徴収切替届</td>
+          <td>随時（早めに提出）</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <div class="section-card">
+    <div class="section-card-header">よくある質問</div>
+    <div class="section-card-body">
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-question">
+          <div><span class="faq-q-label">Q</span>試用期間中も社会保険に加入が必要ですか？</div>
+          <svg class="faq-toggle" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">はい、必要です。試用期間中であっても、入社日から社会保険（健康保険・厚生年金）に加入する義務があります。「試用期間中は未加入」は法律違反となります。</div>
+        </div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-question">
+          <div><span class="faq-q-label">Q</span>パート・アルバイトでも雇用保険に入れますか？</div>
+          <svg class="faq-toggle" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">週の所定労働時間が20時間以上、かつ31日以上の雇用見込みがあれば加入対象です。要件を満たす場合は加入義務があります。</div>
+        </div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-question">
+          <div><span class="faq-q-label">Q</span>入社月の社会保険料はどうなりますか？</div>
+          <svg class="faq-toggle" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">社会保険料は入社月から発生します（日割りはなし、月単位）。ただし、保険料の控除は翌月の給与から行うのが一般的です（翌月徴収）。例：4月1日入社の場合、4月分保険料を5月の給与から控除します。</div>
+        </div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-question">
+          <div><span class="faq-q-label">Q</span>前職の源泉徴収票はいつまでに回収すべきですか？</div>
+          <svg class="faq-toggle" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">年末調整までに回収が必要です。入社時に揃わない場合は、年末調整の時期（11月〜12月）までに提出してもらいましょう。前職の源泉徴収票がないと年末調整ができず、従業員自身が確定申告をする必要があります。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-cta">提携社労士のご紹介も可能ですので、お気軽にご相談ください</div>
+  <p><a href="https://fintax.jp" target="_blank">FinTax Group</a> | 遠藤聡史税理士事務所</p>
+</footer>
+
+<script>
+const TOTAL_STEPS = 7;
+const STORAGE_KEY = 'employee-onboarding-guide';
+
+function getState() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+  } catch { return {}; }
+}
+
+function saveState(state) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+
+// Scenario
+function setScenario(type) {
+  document.querySelectorAll('.scenario-btn').forEach(b => b.classList.remove('active'));
+  document.querySelector(`[data-scenario="${type}"]`).classList.add('active');
+  // Show/hide part-specific notes
+  document.querySelectorAll('[data-part-note]').forEach(el => {
+    el.style.display = type === 'part' ? '' : 'none';
+  });
+  const state = getState();
+  state.scenario = type;
+  saveState(state);
+}
+
+// Toggle step accordion
+function toggleStep(n) {
+  const step = document.querySelector(`[data-step="${n}"]`);
+  step.classList.toggle('open');
+}
+
+function expandAll() {
+  document.querySelectorAll('.step').forEach(s => s.classList.add('open'));
+}
+function collapseAll() {
+  document.querySelectorAll('.step').forEach(s => s.classList.remove('open'));
+}
+
+// Step complete
+function toggleStepComplete(n) {
+  const cb = document.getElementById(`step-complete-${n}`);
+  const step = document.querySelector(`[data-step="${n}"]`);
+  const state = getState();
+  if (!state.steps) state.steps = {};
+  state.steps[n] = cb.checked;
+  saveState(state);
+  updateStepStates();
+}
+
+function updateStepStates() {
+  const state = getState();
+  const steps = state.steps || {};
+  let completedCount = 0;
+  let foundActive = false;
+
+  for (let i = 1; i <= TOTAL_STEPS; i++) {
+    const step = document.querySelector(`[data-step="${i}"]`);
+    const cb = document.getElementById(`step-complete-${i}`);
+    if (!step || !cb) continue;
+    cb.checked = !!steps[i];
+    step.classList.remove('completed', 'active');
+    if (steps[i]) {
+      step.classList.add('completed');
+      completedCount++;
+    } else if (!foundActive) {
+      step.classList.add('active');
+      foundActive = true;
+    }
+  }
+
+  // Overall progress
+  const pct = Math.round((completedCount / TOTAL_STEPS) * 100);
+  document.getElementById('overall-progress-bar').style.width = pct + '%';
+  document.getElementById('overall-progress-text').textContent = `${completedCount} / ${TOTAL_STEPS} ステップ完了`;
+}
+
+// Checklist
+function saveChecklist() {
+  const state = getState();
+  if (!state.checks) state.checks = {};
+  document.querySelectorAll('.checklist input[type="checkbox"]').forEach(cb => {
+    state.checks[cb.id] = cb.checked;
+  });
+  saveState(state);
+  updateProgressBars();
+}
+
+function loadChecklist() {
+  const state = getState();
+  const checks = state.checks || {};
+  document.querySelectorAll('.checklist input[type="checkbox"]').forEach(cb => {
+    cb.checked = !!checks[cb.id];
+  });
+}
+
+function updateProgressBars() {
+  document.querySelectorAll('.checklist').forEach(list => {
+    const group = list.dataset.group;
+    const items = list.querySelectorAll('input[type="checkbox"]');
+    const checked = list.querySelectorAll('input[type="checkbox"]:checked');
+    const total = items.length;
+    const done = checked.length;
+    const stepNum = group.replace('step', '');
+    const bar = document.getElementById(`progress-bar-${stepNum}`);
+    const text = document.getElementById(`progress-text-${stepNum}`);
+    if (bar) bar.style.width = (total > 0 ? (done / total * 100) : 0) + '%';
+    if (text) text.textContent = `${done} / ${total} 完了`;
+  });
+}
+
+// FAQ
+function toggleFaq(el) {
+  el.classList.toggle('open');
+}
+
+// Reset
+function resetProgress() {
+  if (confirm('全ての進捗をリセットしますか？')) {
+    localStorage.removeItem(STORAGE_KEY);
+    document.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
+    updateStepStates();
+    updateProgressBars();
+  }
+}
+
+// Init
+function init() {
+  const state = getState();
+  // Restore scenario
+  if (state.scenario) {
+    setScenario(state.scenario);
+  } else {
+    setScenario('full');
+  }
+  loadChecklist();
+  updateStepStates();
+  updateProgressBars();
+  // Open first active step
+  const active = document.querySelector('.step.active');
+  if (active) active.classList.add('open');
+}
+
+init();
+</script>
+</body>
+</html>
